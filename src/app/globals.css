@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #020617;
+  --foreground: #ffffff;
+}
+
+@theme {
+  --color-primary: #07152D;
+  --color-secondary: #020617;
+  --color-surface: #0F172A;
+  --color-accent: #3B82F6;
+  --color-highlight: #FFD60A;
+  --color-glass: rgba(255, 255, 255, 0.08);
+  --color-glass-dark: rgba(15, 23, 42, 0.65);
+  --color-glass-border: rgba(59, 130, 246, 0.15);
+  --color-glass-border-hover: rgba(59, 130, 246, 0.38);
+  
+  --font-sans: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  --animate-scan: scan 8s linear infinite;
+  --animate-radar: radar 12s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  --shadow-neon-blue: 0 0 15px rgba(59, 130, 246, 0.22);
+  --shadow-neon-blue-strong: 0 0 25px rgba(59, 130, 246, 0.4);
+  --shadow-neon-gold: 0 0 15px rgba(255, 214, 10, 0.25);
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  50% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+@keyframes radar {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Global Reset & Base Styles */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #020617;
+}
+
+body {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  background-color: #020617;
+  color: #ffffff;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Glassmorphism Panels (24px blur as requested) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(59, 130, 246, 0.38);
+  box-shadow: 0 12px 40px 0 rgba(59, 130, 246, 0.18), 0 0 15px rgba(59, 130, 246, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Developer Card Subtle Highlight Styling */
+.dev-glow-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 214, 10, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(255, 214, 10, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dev-glow-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 214, 10, 0.6);
+  box-shadow: 0 12px 40px 0 rgba(255, 214, 10, 0.15), 0 0 15px rgba(59, 130, 246, 0.15);
+  transform: translateY(-6px);
+}
+
+/* Digital Grid Background */
+.digital-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+}
+
+/* Custom Text Shadow Glows */
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.25);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(255, 214, 10, 0.6), 0 0 20px rgba(255, 214, 10, 0.3);
+}
+
+/* Utilities for HUD readouts */
+.hud-text {
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Custom selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #FFD60A;
+}
