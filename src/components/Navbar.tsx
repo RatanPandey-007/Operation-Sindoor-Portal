@@ -54,8 +54,7 @@ export default function Navbar() {
     handleScroll();
 
     // 2. Instantiate Background Audio loop
-    // Stream a high-tech space ambient track (user can replace this URL with a local file /audio/ambient.mp3)
-    audioRef.current = new Audio("https://assets.mixkit.co/music/preview/mixkit-space-ambient-583.mp3");
+    audioRef.current = new Audio("/audio/ambient.mp3");
     audioRef.current.loop = true;
     audioRef.current.volume = 0.18; // Low ambient drone volume
 
